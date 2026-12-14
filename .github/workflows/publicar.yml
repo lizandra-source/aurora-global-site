@@ -1,0 +1,39 @@
+# Publica o site no GitHub Pages.
+# Roda sozinho toda vez que algo entra na principal (main).
+# Também dá para rodar à mão: aba "Actions" do repositório, "Publicar o site", botão "Run workflow".
+name: Publicar o site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Uma publicação por vez. A que está em andamento termina antes de a próxima começar.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  montar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o repositório
+        uses: actions/checkout@v7
+      - name: Instalar, montar e enviar o site
+        uses: withastro/action@v6
+
+  publicar:
+    needs: montar
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publicacao.outputs.page_url }}
+    steps:
+      - name: Publicar no GitHub Pages
+        id: publicacao
+        uses: actions/deploy-pages@v5
