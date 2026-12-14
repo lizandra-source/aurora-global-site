@@ -2,21 +2,15 @@
 titulo: Cantores del Mundo
 resumo: Um selo musical independente.
 servico: música
-ordem: 2
+papel: sócia e label manager
+periodo: desde 2025
+ordem: 3
 ---
 
-## O que era
+O Cantores del Mundo é um selo musical independente. Sou sócia e label manager desde janeiro de 2025.
 
-Texto provisório. Conte em duas ou três frases de onde o projeto nasceu.
+## O que eu faço
 
-## O que eu fiz
+A&R scouting, produção geral e comunicação.
 
-Texto provisório. Diga o que você fez nele: o seu papel e as decisões que tomou.
-
-## Quem juntou
-
-Texto provisório. Diga quem se juntou em volta do projeto: pessoas, parceiros, comunidade.
-
-## O que ficou
-
-Texto provisório. Diga o que ficou depois: o resultado, o que continua, o que mudou.
+- [Instagram: @cantoresdelmundo](https://www.instagram.com/cantoresdelmundo/)

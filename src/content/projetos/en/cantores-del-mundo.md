@@ -2,21 +2,15 @@
 titulo: Cantores del Mundo
 resumo: An independent music label.
 servico: music
-ordem: 2
+papel: partner and label manager
+periodo: since 2025
+ordem: 3
 ---
 
-## What it was
+Cantores del Mundo is an independent music label. I have been a partner and label manager since January 2025.
 
-Placeholder text. In two or three sentences, say where the project came from.
+## What I do
 
-## What I did
+A&R scouting, general production and communications.
 
-Placeholder text. Say what you did in it: your role and the decisions you made.
-
-## Who it gathered
-
-Placeholder text. Say who gathered around the project: people, partners, community.
-
-## What remained
-
-Placeholder text. Say what remained afterwards: the result, what continues, what changed.
+- [Instagram: @cantoresdelmundo](https://www.instagram.com/cantoresdelmundo/)

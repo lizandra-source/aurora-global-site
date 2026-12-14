@@ -25,7 +25,7 @@ const t = ui[lang];
   </dl>
   <p class="nota">{t.contato.nota}</p>
   <div class="fim">
-    <span class="nome">aurora global</span>
+    <span class="marca">aurora global</span>
     <div class="idioma" role="group" aria-label={t.idioma}>
       <span class="pilula atual" aria-current="true">{lang}</span>
       <a class="pilula" href={alternativo} hreflang={outro[lang]}>{outro[lang]}</a>
@@ -65,12 +65,6 @@ const t = ui[lang];
     margin-top: clamp(48px, 12vw, 96px);
   }
 
-  .nome {
-    font-weight: 800;
-    font-size: 26px;
-    letter-spacing: -0.05em;
-  }
-
   .idioma {
     display: flex;
     gap: 8px;
@@ -85,6 +79,6 @@ const t = ui[lang];
     background: var(--tinta);
     color: var(--papel);
     border-color: var(--tinta);
-    cursor: default;
+    cursor: inherit;
   }
 </style>

@@ -73,8 +73,10 @@ button:focus-visible {
   outline-offset: 3px;
 }
 
-/* O gradiente vivo. Use só em três lugares: campo de abertura,
-   uma palavra por título (.viva-texto) e cartões de projeto acesos. */
+/* O gradiente vivo. Ele mora no campo de abertura, em uma palavra por título
+   (.viva-texto), nos blocos de projeto, no nome "aurora global" e nos halos de
+   botão e etiqueta. Quando o cursor passa por cima de uma dessas peças, a cor
+   segue o cursor dentro dela (src/scripts/aurora.ts). */
 .viva {
   background-color: var(--prata);
   background-image:
@@ -93,6 +95,39 @@ button:focus-visible {
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+}
+
+/* O nome escrito. Com o cursor em cima, ele se enche de aurora. */
+.marca {
+  display: inline-block;
+  padding: 0.1em 0.06em;
+  margin: -0.1em -0.06em;
+  color: var(--tinta);
+  font-weight: 800;
+  font-size: 26px;
+  letter-spacing: -0.05em;
+  text-decoration: none;
+  white-space: nowrap;
+  background-image:
+    radial-gradient(70% 170% at var(--x) var(--y), #ec3b57 0%, rgba(236, 59, 87, 0) 72%),
+    linear-gradient(100deg, #6a3de8, #e0142b 55%, #6a3de8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: var(--tinta);
+  transition: -webkit-text-fill-color 0.3s ease-out;
+}
+
+a.marca:hover,
+a.marca:focus-visible,
+span.marca:hover {
+  -webkit-text-fill-color: transparent;
+}
+
+/* Peças que se deixam puxar de leve pelo cursor (--dx e --dy vêm de aurora.ts). */
+.marca,
+.chip,
+.botao {
+  translate: var(--dx, 0px) var(--dy, 0px);
 }
 
 /* Tipos */
@@ -179,16 +214,46 @@ button:focus-visible {
 }
 
 .chip {
+  position: relative;
+  z-index: 0;
   display: inline-flex;
   align-items: center;
   min-height: 40px;
   padding: 0 18px;
   border-radius: 999px;
-  background: linear-gradient(135deg, #c9ccd6, #f1f2f6 48%, #b5b8c6);
   color: var(--tinta);
   font-weight: 600;
   font-size: 17px;
   white-space: nowrap;
+}
+
+/* A prata da etiqueta. */
+.chip::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #c9ccd6, #f1f2f6 48%, #b5b8c6);
+}
+
+/* O halo de aurora, que aparece com o cursor em cima. */
+.chip::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  z-index: -2;
+  border-radius: 999px;
+  opacity: 0;
+  transition: opacity 0.3s ease-out;
+  background-color: var(--prata);
+  background-image:
+    radial-gradient(70% 130% at var(--x) var(--y), #ec3b57, rgba(236, 59, 87, 0) 70%),
+    linear-gradient(100deg, #6a3de8, #e0142b 55%, #c9ccd6);
+}
+
+.chip:hover::before {
+  opacity: 1;
 }
 
 .chips {
@@ -219,9 +284,30 @@ button:focus-visible {
   text-underline-offset: 6px;
 }
 
+/* O cursor: um brilho preto de oito pontas, com contorno de papel para aparecer
+   também sobre a tinta. Em links e botões ele cresce e gira. Só vale para mouse. */
+@media (hover: hover) and (pointer: fine) {
+  html {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpolygon points='16.0,4.0 17.4,12.6 21.8,10.2 19.4,14.6 28.0,16.0 19.4,17.4 21.8,21.8 17.4,19.4 16.0,28.0 14.6,19.4 10.2,21.8 12.6,17.4 4.0,16.0 12.6,14.6 10.2,10.2 14.6,12.6' fill='%23141311' stroke='%23f5f1e8' stroke-width='2' stroke-linejoin='round' paint-order='stroke'/%3E%3C/svg%3E") 16 16, auto;
+  }
+
+  a,
+  button,
+  .botao,
+  .pilula {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpolygon points='21.4,2.9 19.1,12.9 24.9,12.3 20.4,16.0 29.1,21.4 19.1,19.1 19.7,24.9 16.0,20.4 10.6,29.1 12.9,19.1 7.1,19.7 11.6,16.0 2.9,10.6 12.9,12.9 12.3,7.1 16.0,11.6' fill='%23141311' stroke='%23f5f1e8' stroke-width='2' stroke-linejoin='round' paint-order='stroke'/%3E%3C/svg%3E") 16 16, pointer;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .marca,
+  .chip,
+  .botao {
+    translate: none;
   }
 
   *,

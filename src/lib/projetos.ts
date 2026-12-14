@@ -10,7 +10,18 @@ interface Dados {
   resumo: string;
   servico: string;
   ordem: number;
+  /** Foto do cartão na página inicial. */
   foto?: string;
+  /** Fotos da página do projeto, com a descrição de cada uma para quem não vê a imagem. */
+  fotos?: { src: string; alt: string }[];
+  /** Legenda embaixo das fotos. */
+  legenda?: string;
+  /** O papel da Liz no projeto, em poucas palavras. Vira uma etiqueta na página. */
+  papel?: string;
+  /** Quando foi. Vira uma etiqueta na página. */
+  periodo?: string;
+  /** Projeto em destaque: o cartão fica maior na página inicial. */
+  destaque?: boolean;
 }
 
 type Arquivo = MarkdownInstance<Dados>;

@@ -25,19 +25,27 @@ A ideia visual: papel (off-white) e tinta (preto) ficam quietos, e toda a cor mo
 titulo: Nome do projeto
 resumo: Uma frase sobre ele.
 servico: comunidade
-ordem: 4
+papel: produtora
+periodo: desde 2024
+ordem: 6
+destaque: true
 foto: /fotos/meu-projeto.jpg
 ---
 ```
 
-`ordem` decide a posição na lista. `foto` é opcional: coloque a imagem na pasta `public/fotos/` e escreva o caminho começando com `/fotos/`. Sem foto, o cartão mostra um bloco liso que acende com o gradiente.
+`ordem` decide a posição na lista. As outras linhas abaixo de `servico` são opcionais:
 
-Abaixo do cabeçalho vai o texto, em Markdown. Os projetos atuais usam quatro títulos: o que era, o que eu fiz, quem juntou, o que ficou.
+- `papel` e `periodo` viram etiquetas na página do projeto: o que você fez e quando.
+- `destaque: true` deixa o cartão maior na página inicial. Hoje estão em destaque o All Women in the World e a Reloca.
+- `foto` é a imagem do cartão na página inicial: coloque a imagem na pasta `public/fotos/` e escreva o caminho começando com `/fotos/`. Sem foto, o cartão é um bloco colorido de aurora.
+- `fotos` e `legenda` são as imagens da página do projeto e a frase embaixo delas. Copie o formato do arquivo `all-women-in-the-world.md`: cada foto tem o caminho (`src`) e uma descrição (`alt`) para quem não vê a imagem.
+
+Abaixo do cabeçalho vai o texto, em Markdown. Os projetos simples têm uma frase sobre o que é e um título "O que eu faço" (ou "O que eu fiz"). O All Women in the World e a Reloca são mais completos e servem de modelo.
 
 ## O que ainda é provisório
 
-- Os textos dos três projetos (está escrito "Texto provisório" em cada um).
-- As fotos dos projetos.
+- As fotos: só o All Women in the World tem, tiradas do dossiê em tamanho pequeno. As originais ficam mais nítidas.
+- Na Reloca, a parte de cultura está em uma linha só, esperando um exemplo.
 - Os contatos no rodapé (`src/i18n/ui.ts`, em `contato`).
 - O logo. Por enquanto o site usa só o nome escrito.
 

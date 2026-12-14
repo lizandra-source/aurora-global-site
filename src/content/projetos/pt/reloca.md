@@ -1,22 +1,25 @@
 ---
 titulo: Reloca
-resumo: Uma plataforma que ajuda latino-americanos a se mudarem para a Espanha.
-servico: operações
-ordem: 3
+resumo: Comunidade, cultura e comunicação numa plataforma que ajuda latino-americanos a se mudarem para a Espanha.
+servico: comunidade
+papel: operations lead
+periodo: desde 2026
+ordem: 2
+destaque: true
 ---
 
-## O que era
+A Reloca é uma plataforma guiada por IA que ajuda latino-americanos a se mudarem para a Espanha. Sou Operations Lead desde abril de 2026: construo e toco, quase sozinha e desde o primeiro dia, toda a operação e o compliance.
 
-Texto provisório. Conte em duas ou três frases de onde o projeto nasceu.
+## O que eu faço
 
-## O que eu fiz
+**Comunidade.** Montei a comunidade de especialistas da Reloca do zero: procurei, recebi e acompanho cada pessoa.
 
-Texto provisório. Diga o que você fez nele: o seu papel e as decisões que tomou.
+**Cultura.** Trabalho na criação da cultura da empresa.
 
-## Quem juntou
+**Comunicação.** Cuido da voz da Reloca: clara, prática, sem burocracia.
 
-Texto provisório. Diga quem se juntou em volta do projeto: pessoas, parceiros, comunidade.
+**Time e parceiros.** Lidero um time internacional e a relação com parceiros.
 
-## O que ficou
+Tudo em três línguas: português, espanhol e inglês.
 
-Texto provisório. Diga o que ficou depois: o resultado, o que continua, o que mudou.
+- [reloca.io](https://reloca.io)

@@ -15,6 +15,11 @@ export function caminho(lang: Idioma, resto = ''): string {
   return `${base}${prefixo}/${limpo}${limpo ? '/' : ''}`;
 }
 
+/** Endereço de um arquivo da pasta public. arquivo('/fotos/x.jpg') -> /fotos/x.jpg */
+export function arquivo(src: string): string {
+  return /^https?:/.test(src) ? src : `${base}/${src.replace(/^\//, '')}`;
+}
+
 /** Pasta das páginas de projeto em cada língua. */
 export const pastaProjetos: Record<Idioma, string> = { pt: 'projetos', en: 'projects' };
 
@@ -34,7 +39,7 @@ export const ui = {
       segunda: 'Juntamos criatividade e mercado para tirar ideias do papel e colocar gente em volta delas.',
       botao: 'vamos começar algo',
     },
-    projetos: { titulo: 'projetos', ver: 'ver o projeto', foto: 'foto do projeto', voltar: 'todos os projetos' },
+    projetos: { titulo: 'projetos', ver: 'ver o projeto', voltar: 'todos os projetos' },
     servicos: [
       { nome: 'comunidade', frase: 'Consultoria e gestão de comunidades.' },
       { nome: 'produção', frase: 'Produção geral de projetos.' },
@@ -42,8 +47,9 @@ export const ui = {
     ],
     sobre: {
       rotulo: 'sobre',
-      um: 'A Aurora Global é o estúdio de Lizandra Souza, a Liz: community manager, produtora e diretora criativa.',
+      um: 'A Aurora Global é o estúdio de Lizandra da Silva, a Liz: community manager, produtora e diretora criativa.',
       dois: 'Ela vem da produção audiovisual e de projetos culturais no Brasil e na Europa, e fundou o All Women in the World.',
+      tres: 'Hoje junta isso com produto: é certificada em Product Management, estuda experiência do cliente e lidera as operações da Reloca, em português, espanhol e inglês.',
     },
     contato: {
       titulo: 'vamos começar algo?',
@@ -72,7 +78,7 @@ export const ui = {
       segunda: 'We bring creativity and market together to get ideas off the page and gather people around them.',
       botao: "let's start something",
     },
-    projetos: { titulo: 'projects', ver: 'see the project', foto: 'project photo', voltar: 'all projects' },
+    projetos: { titulo: 'projects', ver: 'see the project', voltar: 'all projects' },
     servicos: [
       { nome: 'community', frase: 'Community consulting and management.' },
       { nome: 'production', frase: 'End-to-end project production.' },
@@ -80,8 +86,9 @@ export const ui = {
     ],
     sobre: {
       rotulo: 'about',
-      um: 'Aurora Global is the studio of Lizandra Souza, Liz: community manager, producer and creative director.',
+      um: 'Aurora Global is the studio of Lizandra da Silva, Liz: community manager, producer and creative director.',
       dois: 'She comes from audiovisual production and cultural projects in Brazil and Europe, and founded All Women in the World.',
+      tres: 'Today she brings that into product: she is certified in Product Management, studies customer experience and leads operations at Reloca, in Portuguese, Spanish and English.',
     },
     contato: {
       titulo: 'shall we start something?',

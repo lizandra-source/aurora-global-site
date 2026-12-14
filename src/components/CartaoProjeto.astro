@@ -1,7 +1,9 @@
 ---
-// Cartão de um projeto. A foto fica quieta e o cartão acende com a aurora
-// quando recebe o mouse, o foco ou, no celular, quando chega ao meio da tela.
-import { ui, caminho, pastaProjetos, type Idioma } from '../i18n/ui';
+// Cartão de um projeto.
+// Sem foto, o cartão é um bloco de aurora, sempre colorido.
+// Com foto, a aurora acende por cima quando o cartão recebe o mouse, o foco
+// ou, no celular, quando chega ao meio da tela.
+import { arquivo, caminho, pastaProjetos, type Idioma } from '../i18n/ui';
 import type { Projeto } from '../lib/projetos';
 
 interface Props {
@@ -10,12 +12,15 @@ interface Props {
 }
 
 const { lang, projeto } = Astro.props;
-const t = ui[lang];
 ---
 
-<a class="cartao" href={caminho(lang, `${pastaProjetos[lang]}/${projeto.slug}`)} data-acende>
-  <span class="foto">
-    {projeto.foto ? <img src={projeto.foto} alt="" loading="lazy" /> : <span class="vazio">{t.projetos.foto}</span>}
+<a
+  class:list={['cartao', { destaque: projeto.destaque }]}
+  href={caminho(lang, `${pastaProjetos[lang]}/${projeto.slug}`)}
+  data-acende
+>
+  <span class:list={['foto', { cor: !projeto.foto }]}>
+    {projeto.foto && <img src={arquivo(projeto.foto)} alt="" loading="lazy" />}
     <span class="luz viva" aria-hidden="true"></span>
   </span>
   <span class="chip">{projeto.servico}</span>
@@ -48,25 +53,14 @@ const t = ui[lang];
     object-fit: cover;
   }
 
-  .vazio {
-    position: absolute;
-    left: 14px;
-    bottom: 12px;
-    z-index: 1;
-    color: var(--suave);
-    font-size: 15px;
-  }
-
+  /* A aurora por cima da foto: apagada até o cartão acender. */
   .luz {
     position: absolute;
     inset: 0;
     opacity: 0;
     transition: opacity 0.45s ease-out;
     mix-blend-mode: multiply;
-  }
-
-  .foto:has(.vazio) .luz {
-    mix-blend-mode: normal;
+    pointer-events: none;
   }
 
   .cartao:hover .luz,
@@ -75,10 +69,20 @@ const t = ui[lang];
     opacity: 1;
   }
 
-  .cartao:hover .vazio,
-  .cartao:focus-visible .vazio,
-  .cartao.aceso .vazio {
-    color: var(--tinta);
+  /* Sem foto: a aurora é o próprio bloco. Cada cartão mostra um pedaço diferente dela. */
+  .foto.cor .luz {
+    opacity: 1;
+    mix-blend-mode: normal;
+    background-size: 170% 170%;
+    background-position: 0% 0%;
+  }
+
+  .cartao:nth-child(3n + 2) .foto.cor .luz {
+    background-position: 100% 40%;
+  }
+
+  .cartao:nth-child(3n) .foto.cor .luz {
+    background-position: 62% 72%;
   }
 
   .chip {
@@ -95,5 +99,30 @@ const t = ui[lang];
   .resumo {
     color: var(--suave);
     font-size: 18px;
+  }
+
+  /* Na tela larga a grade tem seis colunas: três cartões por linha,
+     ou dois quando o projeto está em destaque. */
+  @media (min-width: 760px) {
+    .cartao {
+      grid-column: span 2;
+    }
+
+    .cartao.destaque {
+      grid-column: span 3;
+    }
+
+    .cartao.destaque .foto {
+      aspect-ratio: 1 / 1;
+    }
+
+    .cartao.destaque .nome {
+      font-size: clamp(40px, 4.6vw, 64px);
+    }
+
+    .cartao.destaque .resumo {
+      max-width: 26em;
+      font-size: 20px;
+    }
   }
 </style>

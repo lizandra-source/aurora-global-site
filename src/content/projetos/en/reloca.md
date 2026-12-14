@@ -1,22 +1,25 @@
 ---
 titulo: Reloca
-resumo: A platform that helps Latin Americans move to Spain.
-servico: operations
-ordem: 3
+resumo: Community, culture and communication at a platform that helps Latin Americans move to Spain.
+servico: community
+papel: operations lead
+periodo: since 2026
+ordem: 2
+destaque: true
 ---
 
-## What it was
+Reloca is an AI-guided platform that helps Latin Americans move to Spain. I have been Operations Lead since April 2026: I build and run, almost single-handedly and from day one, the entire operations and compliance function.
 
-Placeholder text. In two or three sentences, say where the project came from.
+## What I do
 
-## What I did
+**Community.** I built Reloca's expert community from scratch: I found, welcomed and still look after each person.
 
-Placeholder text. Say what you did in it: your role and the decisions you made.
+**Culture.** I work on creating the company culture.
 
-## Who it gathered
+**Communication.** I look after Reloca's voice: clear, practical, never bureaucratic.
 
-Placeholder text. Say who gathered around the project: people, partners, community.
+**Team and partners.** I lead an international team and the relationship with partners.
 
-## What remained
+All of it in three languages: Portuguese, Spanish and English.
 
-Placeholder text. Say what remained afterwards: the result, what continues, what changed.
+- [reloca.io](https://reloca.io)
