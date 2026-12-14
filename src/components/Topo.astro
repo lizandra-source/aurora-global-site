@@ -1,0 +1,33 @@
+---
+// Cabeçalho: o nome no canto e o botão do menu.
+import { ui, caminho, type Idioma } from '../i18n/ui';
+
+interface Props {
+  lang: Idioma;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+
+<header class="topo">
+  <a class="marca" href={caminho(lang)}>aurora global</a>
+  <button class="pilula abre" type="button" id="abre-menu" aria-haspopup="dialog" aria-expanded="false">{t.menu}</button>
+</header>
+
+<style>
+  .topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 78px;
+    padding: 0 var(--margem);
+  }
+
+  .abre {
+    position: fixed;
+    top: 16px;
+    right: var(--margem);
+    z-index: 5;
+  }
+</style>

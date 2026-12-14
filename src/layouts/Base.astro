@@ -1,0 +1,44 @@
+---
+// Moldura de todas as páginas: cabeçalho, conteúdo, rodapé e menu.
+import '@fontsource-variable/hanken-grotesk';
+import '@fontsource-variable/hanken-grotesk/wght-italic.css';
+import '../styles/global.css';
+import Topo from '../components/Topo.astro';
+import Menu from '../components/Menu.astro';
+import Rodape from '../components/Rodape.astro';
+import { ui, type Idioma } from '../i18n/ui';
+
+interface Props {
+  lang: Idioma;
+  /** Endereço desta mesma página na outra língua. */
+  alternativo: string;
+  titulo?: string;
+  descricao?: string;
+}
+
+const { lang, alternativo, titulo, descricao } = Astro.props;
+const t = ui[lang];
+---
+
+<!doctype html>
+<html lang={t.html}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo ? `${titulo} · Aurora Global` : t.titulo}</title>
+    <meta name="description" content={descricao ?? t.descricao} />
+    <meta name="theme-color" content="#f5f1e8" />
+    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon.svg`} />
+  </head>
+  <body>
+    <Topo lang={lang} />
+    <main>
+      <slot />
+    </main>
+    <Rodape lang={lang} alternativo={alternativo} />
+    <Menu lang={lang} alternativo={alternativo} />
+    <script>
+      import '../scripts/aurora.ts';
+    </script>
+  </body>
+</html>

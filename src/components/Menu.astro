@@ -1,0 +1,109 @@
+---
+// Menu em tela cheia. Abre e fecha em src/scripts/aurora.ts.
+import { ui, caminho, outro, type Idioma } from '../i18n/ui';
+
+interface Props {
+  lang: Idioma;
+  alternativo: string;
+}
+
+const { lang, alternativo } = Astro.props;
+const t = ui[lang];
+const itens = [
+  { nome: t.nav.inicio, href: caminho(lang) },
+  { nome: t.nav.projetos, href: caminho(lang, '#projetos') },
+  { nome: t.nav.servicos, href: caminho(lang, '#servicos') },
+  { nome: t.nav.sobre, href: caminho(lang, '#sobre') },
+  { nome: t.nav.contato, href: caminho(lang, '#contato') },
+];
+---
+
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label={t.menu} hidden>
+  <div class="barra">
+    <span class="nome">aurora global</span>
+    <button class="pilula fecha" type="button" id="fecha-menu">{t.fechar}</button>
+  </div>
+  <nav aria-label={t.menu}>
+    {itens.map((item) => <a href={item.href}>{item.nome}</a>)}
+  </nav>
+  <div class="idioma" role="group" aria-label={t.idioma}>
+    <span class="pilula atual" aria-current="true">{lang}</span>
+    <a class="pilula" href={alternativo} hreflang={outro[lang]}>{outro[lang]}</a>
+  </div>
+</div>
+
+<style>
+  .menu {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    padding: 16px var(--margem) 32px;
+    overflow-y: auto;
+    background: var(--tinta);
+    color: var(--papel);
+  }
+
+  .menu[hidden] {
+    display: none;
+  }
+
+  .barra {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nome {
+    font-weight: 800;
+    font-size: 26px;
+    letter-spacing: -0.05em;
+  }
+
+  .fecha,
+  .idioma .pilula {
+    background: transparent;
+    color: var(--papel);
+  }
+
+  nav {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin: auto 0;
+    padding: 40px 0;
+  }
+
+  nav a {
+    font-weight: 800;
+    font-size: clamp(54px, 17.5vw, 136px);
+    line-height: 0.98;
+    letter-spacing: -0.05em;
+    text-transform: lowercase;
+    text-decoration: none;
+  }
+
+  nav a:hover,
+  nav a:focus-visible {
+    color: var(--melancia);
+    background-image:
+      radial-gradient(90% 140% at var(--x) var(--y), #ec3b57 0%, rgba(236, 59, 87, 0) 70%),
+      linear-gradient(100deg, #9b7bff, #ec3b57 55%, #c9ccd6);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .idioma {
+    display: flex;
+    gap: 8px;
+  }
+
+  .idioma .atual {
+    background: var(--papel);
+    color: var(--tinta);
+    border-color: var(--papel);
+    cursor: default;
+  }
+</style>
