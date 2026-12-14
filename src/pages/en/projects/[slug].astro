@@ -1,0 +1,13 @@
+---
+// Uma página por projeto, em inglês. O endereço vem do nome do arquivo em src/content/projetos/en.
+import PaginaProjeto from '../../../components/PaginaProjeto.astro';
+import { projetos } from '../../../lib/projetos';
+
+export function getStaticPaths() {
+  return projetos('en').map((projeto) => ({ params: { slug: projeto.slug }, props: { projeto } }));
+}
+
+const { projeto } = Astro.props;
+---
+
+<PaginaProjeto lang="en" projeto={projeto} />

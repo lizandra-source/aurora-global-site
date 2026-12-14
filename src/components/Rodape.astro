@@ -1,0 +1,90 @@
+---
+// Rodapé com o contato. É o "dia" da página: prata virando papel.
+import { ui, outro, type Idioma } from '../i18n/ui';
+
+interface Props {
+  lang: Idioma;
+  alternativo: string;
+}
+
+const { lang, alternativo } = Astro.props;
+const t = ui[lang];
+---
+
+<footer class="secao rodape" id="contato">
+  <h2 class="titulo">{t.contato.titulo}</h2>
+  <dl class="linhas">
+    {
+      t.contato.linhas.map((linha) => (
+        <>
+          <dt>{linha.rotulo}</dt>
+          <dd>{linha.valor}</dd>
+        </>
+      ))
+    }
+  </dl>
+  <p class="nota">{t.contato.nota}</p>
+  <div class="fim">
+    <span class="nome">aurora global</span>
+    <div class="idioma" role="group" aria-label={t.idioma}>
+      <span class="pilula atual" aria-current="true">{lang}</span>
+      <a class="pilula" href={alternativo} hreflang={outro[lang]}>{outro[lang]}</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .rodape {
+    background: linear-gradient(180deg, #c9ccd6 0%, #e6e7ec 38%, var(--papel) 100%);
+  }
+
+  .linhas {
+    display: grid;
+    grid-template-columns: minmax(0, 11em) 1fr;
+    gap: 16px 24px;
+    margin-top: clamp(36px, 9vw, 72px);
+    font-size: clamp(19px, 4.8vw, 26px);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+
+  dd {
+    font-weight: 400;
+  }
+
+  .nota {
+    margin-top: 20px;
+  }
+
+  .fim {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: clamp(48px, 12vw, 96px);
+  }
+
+  .nome {
+    font-weight: 800;
+    font-size: 26px;
+    letter-spacing: -0.05em;
+  }
+
+  .idioma {
+    display: flex;
+    gap: 8px;
+  }
+
+  .idioma .pilula {
+    min-height: 44px;
+    background: transparent;
+  }
+
+  .idioma .atual {
+    background: var(--tinta);
+    color: var(--papel);
+    border-color: var(--tinta);
+    cursor: default;
+  }
+</style>

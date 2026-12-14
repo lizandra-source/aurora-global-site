@@ -1,0 +1,99 @@
+---
+// Cartão de um projeto. A foto fica quieta e o cartão acende com a aurora
+// quando recebe o mouse, o foco ou, no celular, quando chega ao meio da tela.
+import { ui, caminho, pastaProjetos, type Idioma } from '../i18n/ui';
+import type { Projeto } from '../lib/projetos';
+
+interface Props {
+  lang: Idioma;
+  projeto: Projeto;
+}
+
+const { lang, projeto } = Astro.props;
+const t = ui[lang];
+---
+
+<a class="cartao" href={caminho(lang, `${pastaProjetos[lang]}/${projeto.slug}`)} data-acende>
+  <span class="foto">
+    {projeto.foto ? <img src={projeto.foto} alt="" loading="lazy" /> : <span class="vazio">{t.projetos.foto}</span>}
+    <span class="luz viva" aria-hidden="true"></span>
+  </span>
+  <span class="chip">{projeto.servico}</span>
+  <span class="nome">{projeto.titulo}</span>
+  <span class="resumo">{projeto.resumo}</span>
+</a>
+
+<style>
+  .cartao {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+    text-decoration: none;
+  }
+
+  .foto {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: var(--areia);
+  }
+
+  .foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .vazio {
+    position: absolute;
+    left: 14px;
+    bottom: 12px;
+    z-index: 1;
+    color: var(--suave);
+    font-size: 15px;
+  }
+
+  .luz {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.45s ease-out;
+    mix-blend-mode: multiply;
+  }
+
+  .foto:has(.vazio) .luz {
+    mix-blend-mode: normal;
+  }
+
+  .cartao:hover .luz,
+  .cartao:focus-visible .luz,
+  .cartao.aceso .luz {
+    opacity: 1;
+  }
+
+  .cartao:hover .vazio,
+  .cartao:focus-visible .vazio,
+  .cartao.aceso .vazio {
+    color: var(--tinta);
+  }
+
+  .chip {
+    margin-top: 6px;
+  }
+
+  .nome {
+    font-weight: 800;
+    font-size: clamp(30px, 7.5vw, 40px);
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+
+  .resumo {
+    color: var(--suave);
+    font-size: 18px;
+  }
+</style>

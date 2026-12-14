@@ -1,0 +1,100 @@
+---
+// A página de um projeto, usada pelas duas línguas.
+import Base from '../layouts/Base.astro';
+import { ui, caminho, outro, pastaProjetos, type Idioma } from '../i18n/ui';
+import type { Projeto } from '../lib/projetos';
+
+interface Props {
+  lang: Idioma;
+  projeto: Projeto;
+}
+
+const { lang, projeto } = Astro.props;
+const t = ui[lang];
+const { Content } = projeto;
+const alternativo = caminho(outro[lang], `${pastaProjetos[outro[lang]]}/${projeto.slug}`);
+---
+
+<Base lang={lang} alternativo={alternativo} titulo={projeto.titulo} descricao={projeto.resumo}>
+  <article class="secao projeto">
+    <span class="chip">{projeto.servico}</span>
+    <h1 class="titulo">{projeto.titulo}</h1>
+    <p class="apoio">{projeto.resumo}</p>
+    <div class="foto" data-acende>
+      {projeto.foto ? <img src={projeto.foto} alt="" /> : <span class="vazio">{t.projetos.foto}</span>}
+      {!projeto.foto && <span class="luz viva" aria-hidden="true" />}
+    </div>
+    <div class="corpo">
+      <Content />
+    </div>
+    <a class="elo" href={caminho(lang, '#projetos')}>{t.projetos.voltar}</a>
+  </article>
+</Base>
+
+<style>
+  .projeto {
+    display: grid;
+    justify-items: start;
+    gap: clamp(18px, 4.5vw, 28px);
+  }
+
+  .foto {
+    position: relative;
+    width: 100%;
+    max-width: 860px;
+    aspect-ratio: 4 / 3;
+    margin: clamp(12px, 3vw, 24px) 0;
+    overflow: hidden;
+    background: var(--areia);
+  }
+
+  .foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .vazio {
+    position: absolute;
+    left: 14px;
+    bottom: 12px;
+    z-index: 1;
+    color: var(--suave);
+    font-size: 15px;
+  }
+
+  .luz {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.45s ease-out;
+  }
+
+  .foto:hover .luz,
+  .foto.aceso .luz {
+    opacity: 1;
+  }
+
+  .foto:hover .vazio,
+  .foto.aceso .vazio {
+    color: var(--tinta);
+  }
+
+  .corpo {
+    max-width: 34em;
+    font-size: clamp(18px, 4.6vw, 21px);
+  }
+
+  .corpo :global(h2) {
+    margin: 1.6em 0 0.3em;
+    font-weight: 800;
+    font-size: clamp(26px, 6.5vw, 34px);
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    text-transform: lowercase;
+  }
+
+  .corpo :global(p) {
+    margin: 0 0 0.8em;
+  }
+</style>

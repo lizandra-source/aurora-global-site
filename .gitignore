@@ -1,0 +1,11 @@
+# resultado da construção do site
+dist/
+.astro/
+
+# dependências
+node_modules/
+
+# segredos e arquivos do sistema
+.env
+.env.*
+.DS_Store

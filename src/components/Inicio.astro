@@ -1,0 +1,144 @@
+---
+// A página inicial inteira, usada pelas duas línguas.
+// Ordem: abertura (a aurora), o que a Aurora faz, projetos, serviços, sobre. O contato fica no rodapé.
+import Base from '../layouts/Base.astro';
+import CartaoProjeto from './CartaoProjeto.astro';
+import { ui, caminho, outro, type Idioma } from '../i18n/ui';
+import { projetos } from '../lib/projetos';
+
+interface Props {
+  lang: Idioma;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const lista = projetos(lang);
+---
+
+<Base lang={lang} alternativo={caminho(outro[lang])}>
+  <section class="abertura viva">
+    <h1><span>{t.abertura}</span></h1>
+  </section>
+
+  <section class="secao faz">
+    <ul class="chips">
+      {t.servicos.map((s) => <li class="chip">{s.nome}</li>)}
+    </ul>
+    <p class="fala">{t.faz.antes}<span class="viva-texto">{t.faz.destaque}</span>{t.faz.depois}</p>
+    <p class="fala">{t.faz.segunda}</p>
+    <a class="botao" href="#contato">{t.faz.botao}</a>
+  </section>
+
+  <section class="secao" id="projetos">
+    <h2 class="titulo">{t.projetos.titulo}</h2>
+    <div class="grade">
+      {lista.map((projeto) => <CartaoProjeto lang={lang} projeto={projeto} />)}
+    </div>
+  </section>
+
+  <section class="secao servicos" id="servicos">
+    <ul>
+      {
+        t.servicos.map((s) => (
+          <li>
+            <h3>{s.nome}</h3>
+            <p>{s.frase}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="secao sobre" id="sobre">
+    <span class="chip">{t.sobre.rotulo}</span>
+    <p class="fala">{t.sobre.um}</p>
+    <p class="fala">{t.sobre.dois}</p>
+  </section>
+</Base>
+
+<style>
+  /* Abertura: o campo de aurora, com a frase em tiras de papel */
+  .abertura {
+    display: flex;
+    align-items: flex-end;
+    min-height: min(78vh, 760px);
+    padding: var(--margem);
+  }
+
+  .abertura h1 {
+    max-width: 9em;
+    font-weight: 800;
+    font-size: clamp(50px, 14vw, 150px);
+    line-height: 1.02;
+    letter-spacing: -0.055em;
+    text-transform: lowercase;
+  }
+
+  .abertura h1 span {
+    padding: 0 0.14em 0.04em;
+    background: var(--papel);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  /* O que a Aurora faz */
+  .faz .fala {
+    margin-top: clamp(28px, 7vw, 48px);
+  }
+
+  .faz .fala + .fala {
+    margin-top: 0.7em;
+  }
+
+  .faz .botao {
+    margin-top: clamp(36px, 8vw, 56px);
+  }
+
+  /* Projetos */
+  .grade {
+    display: grid;
+    gap: 40px 24px;
+    margin-top: clamp(32px, 8vw, 64px);
+  }
+
+  @media (min-width: 760px) {
+    .grade {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  /* Serviços: a noite da página */
+  .servicos {
+    background: var(--tinta);
+    color: var(--papel);
+  }
+
+  .servicos li {
+    padding: 16px 0;
+  }
+
+  .servicos h3 {
+    font-weight: 800;
+    font-size: clamp(46px, 13.2vw, 128px);
+    line-height: 0.92;
+    letter-spacing: -0.05em;
+    text-transform: lowercase;
+  }
+
+  .servicos p {
+    margin-top: 10px;
+    color: #a8a297;
+    font-size: clamp(19px, 4.8vw, 26px);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+
+  /* Sobre */
+  .sobre .fala {
+    margin-top: clamp(28px, 7vw, 48px);
+  }
+
+  .sobre .fala + .fala {
+    margin-top: 0.7em;
+  }
+</style>
