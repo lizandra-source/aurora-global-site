@@ -64,5 +64,6 @@ npm run build    # monta a versão final na pasta dist/
 O site é publicado pelo GitHub Pages. Toda vez que uma mudança entra na principal (`main`), o GitHub monta o site e coloca no ar sozinho, em poucos minutos. Quem faz isso é o arquivo `.github/workflows/publicar.yml`.
 
 - Para acompanhar uma publicação: aba "Actions" do repositório.
-- Sem domínio próprio, o endereço é `https://lizandra-source.github.io/aurora-global-site/`.
-- Com domínio próprio: crie o arquivo `public/CNAME` com o domínio em uma linha só (por exemplo `auroraglobal.com`), informe o mesmo domínio em "Settings", seção "Pages", e aponte o DNS do domínio para o GitHub. O site passa a ser montado para esse endereço.
+- O endereço do site é `https://auroraglobal.io`. O domínio está registrado no Squarespace, e o DNS dele aponta para o GitHub.
+- O domínio fica guardado em dois lugares que precisam dizer a mesma coisa: o arquivo `public/CNAME` e o campo "Custom domain" em "Settings", seção "Pages".
+- Sem o arquivo `public/CNAME`, o site volta a ser montado para `https://lizandra-source.github.io/aurora-global-site/`.
