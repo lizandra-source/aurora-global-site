@@ -61,4 +61,8 @@ npm run build    # monta a versão final na pasta dist/
 
 ## Publicar
 
-`npm run build` gera a pasta `dist/`, que funciona em qualquer hospedagem de site estático. Quando o domínio existir, coloque o endereço em `site`, no arquivo `astro.config.mjs`.
+O site é publicado pelo GitHub Pages. Toda vez que uma mudança entra na principal (`main`), o GitHub monta o site e coloca no ar sozinho, em poucos minutos. Quem faz isso é o arquivo `.github/workflows/publicar.yml`.
+
+- Para acompanhar uma publicação: aba "Actions" do repositório.
+- Sem domínio próprio, o endereço é `https://lizandra-source.github.io/aurora-global-site/`.
+- Com domínio próprio: crie o arquivo `public/CNAME` com o domínio em uma linha só (por exemplo `auroraglobal.com`), informe o mesmo domínio em "Settings", seção "Pages", e aponte o DNS do domínio para o GitHub. O site passa a ser montado para esse endereço.
